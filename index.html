@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Webster Bhoroma - IT Specialist, Network Engineer & Solutions Architect Portfolio">
+  <title>Webster Bhoroma | Full Life Portfolio</title>
+  
+  <!-- CDN Dependencies -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#004d40',
+            secondary: '#00796b',
+            accent: '#ffca28',
+            bg: '#f4f7f6',
+          },
+          animation: {
+            'fade-in': 'fadeIn 1s ease-out forwards',
+            'slide-up': 'slideUp 0.8s ease-out forwards',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+    .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    .hero-gradient { background: linear-gradient(to bottom, rgba(0, 77, 64, 0.92), rgba(0, 77, 64, 0.85), rgba(0, 77, 64, 0.95)); }
+  </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-bg text-gray-800 selection:bg-accent selection:text-primary">
+  <div id="root"></div>
+
+  <script type="text/babel" data-type="module">
+    import React, { useState, useEffect } from 'react';
+    import ReactDOM from 'react-dom/client';
+
+    // --- CONFIGURATION LINKS ---
+    // Edit these links to point to your actual files
+    const CV_URL = "https://github.com/WebsterBhoroma-Projects/portfolio/blob/main/WEBSTER%20BHOROMA.pdf";
+    const ACADEMIC_RECORD_URL = "#"; // PUT YOUR ACADEMIC RECORD LINK HERE
+    const GITHUB_URL = "https://github.com/WebsterBhoroma-Projects";
+    const EMAIL = "bhoromawebster@gmail.com";
+
+    const Navbar = () => {
+      const [isScrolled, setIsScrolled] = useState(false);
+      const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+      useEffect(() => {
+        const handleScroll = () => setIsScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const links = [
+        { name: 'About', href: '#about' },
+        { name: 'Experience', href: '#experience' },
+        { name: 'Projects', href: '#projects' },
+        { name: 'Awards', href: '#awards' },
+        { name: 'Contact', href: '#contact' }
+      ];
+
+      return (
+        <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'glass py-4 shadow-xl' : 'py-6'}`}>
+          <div className="container mx-auto px-6 flex justify-between items-center max-w-7xl">
+            <a href="#" className={`text-2xl font-extrabold tracking-tighter ${isScrolled ? 'text-primary' : 'text-white'}`}>WB<span className="text-accent">.</span></a>
+            
+            <div className="hidden lg:flex items-center space-x-8">
+              {links.map(link => (
+                <a key={link.name} href={link.href} className={`font-bold transition-all hover:text-accent ${isScrolled ? 'text-gray-700' : 'text-white'}`}>{link.name}</a>
+              ))}
+              <div className="flex gap-3">
+                <a href={ACADEMIC_RECORD_URL} target="_blank" className="border-2 border-accent text-accent px-4 py-2 rounded-full font-bold text-sm hover:bg-accent hover:text-primary transition-all">Academic Record</a>
+                <a href={CV_URL} target="_blank" className="bg-primary text-accent px-5 py-2 rounded-full font-bold text-sm hover:scale-105 transition-transform shadow-lg">Download CV</a>
+              </div>
+            </div>
+
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="lg:hidden text-2xl text-accent">
+              <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`}></i>
+            </button>
+          </div>
+
+          {/* Mobile Menu */}
+          {isMenuOpen && (
+            <div className="fixed inset-0 bg-white z-[60] flex flex-col items-center justify-center space-y-6 animate-fade-in p-6 text-center">
+              <button onClick={() => setIsMenuOpen(false)} className="absolute top-8 right-8 text-3xl text-primary"><i className="fas fa-times"></i></button>
+              {links.map(link => (
+                <a key={link.name} href={link.href} onClick={() => setIsMenuOpen(false)} className="text-3xl font-black text-primary">{link.name}</a>
+              ))}
+              <div className="flex flex-col w-full gap-4 pt-6">
+                <a href={ACADEMIC_RECORD_URL} target="_blank" className="border-2 border-primary text-primary px-10 py-4 rounded-2xl font-black text-xl">Academic Record</a>
+                <a href={CV_URL} target="_blank" className="bg-primary text-accent px-10 py-4 rounded-2xl font-black text-xl">Download CV</a>
+              </div>
+            </div>
+          )}
+        </nav>
+      );
+    };
+
+    const Hero = () => (
+      <section className="relative min-h-screen flex items-center justify-center text-center px-6 pt-32 pb-20">
+        <div className="absolute inset-0 bg-cover bg-center" style={{backgroundImage: 'url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80")'}}>
+          <div className="absolute inset-0 hero-gradient"></div>
+        </div>
+        <div className="relative z-10 max-w-5xl animate-slide-up">
+          <span className="inline-block bg-accent text-primary px-6 py-2.5 rounded-full font-black text-xs md:text-sm mb-8 uppercase tracking-[0.2em] shadow-2xl border-2 border-white/10">
+            Gap Analyzer & Solutions Architect
+          </span>
+          <h1 className="text-5xl md:text-8xl font-black text-white mb-8 leading-tight tracking-tighter">Webster <span className="text-accent italic">Bhoroma</span></h1>
+          <p className="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-12 font-medium leading-relaxed">
+            IT Specialist in Communication Networks & Full Stack Developer.<br className="hidden md:block"/>
+            Bridging complex technical gaps with engineering logic.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-5 justify-center">
+            <a href="#projects" className="bg-accent text-primary px-10 py-4 rounded-2xl font-black text-lg hover:scale-105 transition-transform shadow-2xl">View Work</a>
+            <a href={ACADEMIC_RECORD_URL} target="_blank" className="bg-white/10 backdrop-blur-md border-2 border-white/30 text-white px-10 py-4 rounded-2xl font-bold text-lg hover:bg-white hover:text-primary transition-all">Academic Record</a>
+          </div>
+        </div>
+      </section>
+    );
+
+    const About = () => {
+      const cards = [
+        { title: 'The Technical Gap', icon: 'fa-bullseye', desc: 'Expert in identifying the disconnect between technical shifts and user needs through rapid prototyping.' },
+        { title: 'Network Infrastructure', icon: 'fa-network-wired', desc: 'Advanced Diploma in Communication Networks (WSU) ensures my apps are built for efficient connectivity.' },
+        { title: 'Proven Solutions', icon: 'fa-award', desc: 'Award-winning Agri-Tech platforms funded by WRC, proving real-world impact and reliability.' }
+      ];
+      return (
+        <section id="about" className="py-32 bg-white">
+          <div className="container mx-auto px-6 max-w-7xl">
+            <div className="text-center mb-20">
+              <h2 className="text-4xl md:text-6xl font-black text-primary mb-6">My Approach</h2>
+              <div className="w-24 h-2 bg-accent mx-auto rounded-full"></div>
+            </div>
+            <div className="grid md:grid-cols-3 gap-12">
+              {cards.map((c, i) => (
+                <div key={i} className="bg-gray-50 p-12 rounded-[3.5rem] text-center border-2 border-transparent hover:border-accent hover:shadow-2xl transition-all group">
+                  <div className="w-20 h-20 bg-primary text-accent rounded-3xl flex items-center justify-center text-3xl mx-auto mb-8 group-hover:rotate-12 transition-transform shadow-xl">
+                    <i className={`fas ${c.icon}`}></i>
+                  </div>
+                  <h3 className="text-2xl font-black text-primary mb-6">{c.title}</h3>
+                  <p className="text-gray-600 text-lg font-medium leading-relaxed">{c.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Experience = () => {
+      const data = [
+        {
+          company: "Khulani Office Solutions t/a NetK",
+          role: "ISP Network Technician",
+          period: "2021 – 2023",
+          icon: "fa-satellite-dish",
+          desc: "Lead field technician for a high-performance ISP, mastering Cambium infrastructure.",
+          tasks: ["Spectrum analysis & wireless troubleshooting", "Base station node management", "Precision ISP installations"]
+        },
+        {
+          company: "Royal Connection",
+          role: "System Admin & Tech Specialist",
+          period: "2014 – 2018",
+          icon: "fa-server",
+          desc: "Orchestrated secure educational systems and hardware maintenance for large networks.",
+          tasks: ["SA Saams secure database integration", "Financial and leave record protection", "Hardware repairs and maintenance"]
+        }
+      ];
+      return (
+        <section id="experience" className="py-32 bg-gray-50">
+          <div className="container mx-auto px-6 max-w-7xl">
+            <h2 className="text-4xl md:text-6xl font-black text-primary text-center mb-20">Professional Journey</h2>
+            <div className="space-y-12">
+              {data.map((ex, i) => (
+                <div key={i} className="bg-white p-10 md:p-16 rounded-[4rem] shadow-sm hover:shadow-2xl transition-all border border-gray-100 flex flex-col md:flex-row gap-12 items-start relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full translate-x-10 -translate-y-10 group-hover:scale-150 transition-transform duration-700"></div>
+                  <div className="w-24 h-24 bg-primary text-accent rounded-3xl flex items-center justify-center text-4xl shrink-0 shadow-xl relative z-10"><i className={`fas ${ex.icon}`}></i></div>
+                  <div className="flex-grow relative z-10">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                      <h3 className="text-3xl font-black text-gray-900">{ex.company}</h3>
+                      <span className="bg-primary/10 text-primary px-6 py-2 rounded-full font-black text-sm">{ex.period}</span>
+                    </div>
+                    <p className="text-accent font-black uppercase text-sm tracking-widest mb-6">{ex.role}</p>
+                    <p className="text-gray-600 text-xl font-medium mb-10 leading-relaxed">{ex.desc}</p>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      {ex.tasks.map((t, j) => (
+                        <div key={j} className="flex gap-4 items-center bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                          <i className="fas fa-check-circle text-accent text-xl"></i>
+                          <p className="text-gray-700 font-bold">{t}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Projects = () => {
+      const projects = [
+        { 
+          title: 'Syalima Mthatha', 
+          desc: 'Multilingual social network linking Mthatha farmers and government stakeholders.', 
+          img: 'https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=800&q=80', 
+          status: 'Live',
+          tags: ['PHP', 'Agri-Tech']
+        },
+        { 
+          title: 'GConnect Network', 
+          desc: 'High-performance web presence for a Network Solutions Provider.', 
+          img: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1350&q=80', 
+          status: 'Live',
+          tags: ['Infrastructure', 'UI/UX']
+        },
+        { 
+          title: 'UMP & WRC Farmer Network', 
+          desc: 'Research-driven platform funded by the Water Research Commission for digital agriculture.', 
+          img: 'https://images.unsplash.com/photo-1533241242979-994363290680?auto=format&fit=crop&w=1350&q=80', 
+          status: 'Archive',
+          tags: ['Research', 'Social']
+        }
+      ];
+      return (
+        <section id="projects" className="py-32 bg-[#05080f] text-white">
+          <div className="container mx-auto px-6 max-w-7xl">
+            <div className="text-center mb-20">
+              <h2 className="text-4xl md:text-6xl font-black mb-6">Featured Projects</h2>
+              <div className="w-24 h-2 bg-accent mx-auto rounded-full mt-8"></div>
+            </div>
+            <div className="grid md:grid-cols-3 gap-10">
+              {projects.map((p, i) => (
+                <div key={i} className="group bg-white/5 rounded-[3rem] overflow-hidden border border-white/10 hover:border-accent transition-all flex flex-col hover:shadow-[0_0_50px_rgba(255,202,40,0.1)]">
+                  <div className="h-72 overflow-hidden relative">
+                    <img src={p.img} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100" />
+                    <span className="absolute top-6 left-6 bg-accent text-primary px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest">{p.status}</span>
+                  </div>
+                  <div className="p-10 flex-grow flex flex-col">
+                    <h3 className="text-2xl font-black mb-4 group-hover:text-accent transition-colors">{p.title}</h3>
+                    <p className="text-gray-400 text-lg font-medium leading-relaxed mb-8">{p.desc}</p>
+                    <div className="mt-auto flex gap-4">
+                      {p.tags.map(tag => (
+                        <span key={tag} className="text-xs font-black uppercase text-white/40 tracking-[0.2em]">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    const Awards = () => (
+      <section id="awards" className="py-32 bg-white overflow-hidden">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="bg-primary rounded-[4rem] p-12 md:p-24 text-white relative shadow-3xl text-center md:text-left group">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 animate-pulse"></div>
+            <div className="relative z-10 flex flex-col md:flex-row items-center gap-16">
+              <div className="w-40 h-40 bg-accent rounded-[2.5rem] flex items-center justify-center text-primary text-7xl shadow-2xl rotate-3 group-hover:rotate-0 transition-transform duration-500 shrink-0"><i className="fas fa-medal"></i></div>
+              <div>
+                <h2 className="text-4xl md:text-6xl font-black text-accent mb-6">ECSA Hackathon 2nd Place</h2>
+                <p className="text-xl md:text-2xl font-light text-white/80 leading-relaxed mb-10 italic">"Delivering complex engineering logic under high-pressure constraints."</p>
+                <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+                  <span className="bg-white/10 px-6 py-2 rounded-xl text-sm font-black uppercase tracking-widest">October 2023</span>
+                  <span className="bg-white/10 px-6 py-2 rounded-xl text-sm font-black uppercase tracking-widest">Engineering Council SA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+
+    const Contact = () => (
+      <section id="contact" className="py-32 bg-gray-50">
+        <div className="container mx-auto px-6 max-w-7xl text-center">
+          <h2 className="text-5xl md:text-8xl font-black text-primary mb-12 tracking-tight">Let's <span className="text-accent italic">Connect</span></h2>
+          <p className="text-xl md:text-2xl text-gray-500 max-w-3xl mx-auto mb-20 font-medium">Available for Solutions Architect and Network Engineering opportunities.</p>
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <a href={`mailto:${EMAIL}`} className="bg-white p-12 rounded-[4rem] shadow-sm hover:shadow-2xl transition-all border border-gray-100 flex flex-col items-center gap-6 group">
+              <div className="w-24 h-24 bg-primary text-accent rounded-[2rem] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform shadow-xl"><i className="fas fa-envelope"></i></div>
+              <div>
+                <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Direct Email</p>
+                <p className="text-2xl font-black text-primary break-all">{EMAIL}</p>
+              </div>
+            </a>
+            <a href={GITHUB_URL} target="_blank" className="bg-white p-12 rounded-[4rem] shadow-sm hover:shadow-2xl transition-all border border-gray-100 flex flex-col items-center gap-6 group">
+              <div className="w-24 h-24 bg-gray-900 text-white rounded-[2rem] flex items-center justify-center text-4xl group-hover:scale-110 transition-transform shadow-xl"><i className="fab fa-github"></i></div>
+              <div>
+                <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Code Portfolio</p>
+                <p className="text-2xl font-black text-primary">GitHub Profile</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    );
+
+    const Footer = () => (
+      <footer className="bg-[#05080f] text-white pt-24 pb-12">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
+            {/* Column 1: Summary */}
+            <div className="lg:col-span-2 space-y-8">
+              <div className="text-4xl font-black text-white tracking-tighter">WB<span className="text-accent">.</span></div>
+              <p className="text-gray-400 max-w-md text-xl font-medium leading-relaxed">
+                Bridging the gap between complex network infrastructure and user-centric solutions. 
+              </p>
+              <div className="flex gap-4">
+                <a href={GITHUB_URL} target="_blank" className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-xl hover:bg-accent hover:text-primary transition-all duration-300">
+                  <i className="fab fa-github"></i>
+                </a>
+                <a href={`mailto:${EMAIL}`} className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center text-xl hover:bg-accent hover:text-primary transition-all duration-300">
+                  <i className="fas fa-envelope"></i>
+                </a>
+              </div>
+            </div>
+            
+            {/* Column 2: Navigation */}
+            <div>
+              <h4 className="text-xs font-black uppercase tracking-[0.3em] text-accent mb-8">Navigation</h4>
+              <ul className="space-y-5 text-gray-400 font-bold">
+                <li><a href="#about" className="hover:text-white transition-colors">About</a></li>
+                <li><a href="#experience" className="hover:text-white transition-colors">Experience</a></li>
+                <li><a href="#projects" className="hover:text-white transition-colors">Projects</a></li>
+                <li><a href="#awards" className="hover:text-white transition-colors">Awards</a></li>
+                <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
+              </ul>
+            </div>
+
+            {/* Column 3: Summary Links */}
+            <div>
+              <h4 className="text-xs font-black uppercase tracking-[0.3em] text-accent mb-8">Documentation</h4>
+              <ul className="space-y-4 text-gray-400 font-bold">
+                <li><a href={CV_URL} target="_blank" className="hover:text-accent transition-colors flex items-center gap-2"><i className="fas fa-file-pdf"></i> Curriculum Vitae</a></li>
+                <li><a href={ACADEMIC_RECORD_URL} target="_blank" className="hover:text-accent transition-colors flex items-center gap-2"><i className="fas fa-graduation-cap"></i> Academic Record</a></li>
+                <li><a href={GITHUB_URL} target="_blank" className="hover:text-accent transition-colors flex items-center gap-2"><i className="fab fa-github"></i> GitHub Repositories</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 text-sm text-gray-600 font-black uppercase tracking-widest">
+            <p>&copy; {new Date().getFullYear()} Webster Bhoroma. Built for precision.</p>
+            <button onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} className="text-accent hover:scale-110 transition-transform flex items-center gap-2">
+              Back to Top <i className="fas fa-arrow-up"></i>
+            </button>
+          </div>
+        </div>
+      </footer>
+    );
+
+    const App = () => (
+      <div className="min-h-screen">
+        <Navbar />
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Awards />
+        <Contact />
+        <Footer />
+      </div>
+    );
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
